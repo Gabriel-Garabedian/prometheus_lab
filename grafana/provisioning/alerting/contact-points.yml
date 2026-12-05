@@ -1,0 +1,15 @@
+apiVersion: 1
+
+# Token e Chat ID vêm do arquivo .env (nunca versionar!). O Grafana expande
+# ${VARIAVEL} nos arquivos de provisionamento.
+contactPoints:
+  - orgId: 1
+    name: Telegram Monitor
+    receivers:
+      - uid: telegram-monitor
+        type: telegram
+        settings:
+          bottoken: "${TELEGRAM_BOT_TOKEN}"
+          chatid: "6219498517"
+          parse_mode: HTML
+        disableResolveMessage: false

@@ -1,0 +1,18 @@
+apiVersion: 1
+
+# Política específica: só alertas com severity critical/warning vão ao Telegram,
+# evitando mandar tudo indiscriminadamente (Opção B do guia).
+policies:
+  - orgId: 1
+    receiver: grafana-default-email
+    group_by: ['alertname']
+    group_wait: 10s
+    group_interval: 1m
+    repeat_interval: 4h
+    routes:
+      - receiver: Telegram Monitor
+        object_matchers:
+          - ['severity', '=~', 'critical|warning']
+        group_wait: 10s
+        group_interval: 1m
+        repeat_interval: 1h
