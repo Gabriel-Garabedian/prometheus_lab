@@ -64,6 +64,8 @@ A *notification policy* envia ao contact point **Telegram Monitor** apenas `seve
 6. Grafana → **Alerting → Contact points → Telegram Monitor → Test** (a mensagem deve chegar).
 7. Rode `bash scripts/gerar-trafego.sh erros 90` e acompanhe em **Alerting → Alert rules**: Normal → Pending → Firing → mensagem no Telegram; ao parar o tráfego chega a mensagem de resolução.
 
+> No `contact-points.yml`, o Chat ID fica literal e entre aspas porque o Grafana exige texto no campo `chatid`; o token continua apenas no `.env`.
+
 Alternativa manual (sem provisionamento): crie o contact point pela UI com os campos Name / Integration=Telegram / BOT API Token / Chat ID e associe à regra ou à policy.
 
 > **Segurança:** o token fica só no `.env` (já no `.gitignore`). Não o coloque em prints nem no repositório; se vazar, revogue no BotFather.
